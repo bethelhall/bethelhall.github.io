@@ -12,7 +12,7 @@ figure_dir="$site_dir/images/web_fig"
 thumbnail_dir="$figure_dir/thumbs"
 mkdir -p "$thumbnail_dir"
 
-for filename in method_verimed.png verimed_res.png method_cloudfix.jpg method_pol.png pol_res.png; do
+for filename in method_formafin.png formafin_res.png method_verimed.png verimed_res.png method_cloudfix.jpg method_pol.png pol_res.png; do
   stem=${filename%.*}
   cwebp -quiet -lossless -m 6 -resize 1200 0 "$figure_dir/$filename" -o "$thumbnail_dir/$stem.webp"
 done

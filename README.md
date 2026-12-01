@@ -18,7 +18,7 @@ Open [localhost:8000](http://localhost:8000/) in a browser. Check both desktop a
 
 Full-resolution figures live in `images/web_fig/`. Smaller WebP previews live in `images/web_fig/thumbs/`; the image viewer uses the original files for enlarged views.
 
-The homepage uses five of these previews plus a vector chart for CloudFix repair rates. The older CloudFix raster chart is retained as a source asset but is not displayed.
+The homepage uses seven of these previews plus a vector chart for CloudFix repair rates. The older CloudFix raster chart is retained as a source asset but is not displayed.
 
 To regenerate the raster previews, install the WebP command-line tools and run:
 
