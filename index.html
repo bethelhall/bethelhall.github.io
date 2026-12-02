@@ -24,6 +24,8 @@
   <meta name="twitter:image" content="https://bethelhall.tech/images/share-card.png" />
   <meta name="twitter:image:alt" content="Bethel Hall: I build neurosymbolic systems that make LLM outputs more reliable and verifiable." />
 
+  <meta name="theme-color" content="#fbfaf6" />
+
   <script>
     (() => {
       const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
@@ -33,6 +35,7 @@
       const applyTheme = () => {
         const dark = preference ? preference === 'dark' : systemTheme.matches;
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#111820' : '#fbfaf6';
         const toggle = document.getElementById('theme-toggle');
         if (toggle) toggle.setAttribute('aria-pressed', String(dark));
       };
@@ -140,6 +143,10 @@
 
     a:hover {
       color: var(--accent-dark);
+    }
+
+    ::selection {
+      background: color-mix(in srgb, var(--accent) 24%, transparent);
     }
 
     :focus-visible {
@@ -1155,7 +1162,7 @@
         </h1>
         <p class="manifesto">I build neurosymbolic systems that make LLM outputs more <strong>reliable and verifiable</strong>.</p>
         <p>
-          I am a Ph.D. student in Computer Science at <a href="https://www.stevens.edu">Stevens Institute of Technology</a>. My research explores neurosymbolic approaches to AI safety, combining formal methods with LLMs to uncover exploitable gaps, verify model outputs, and guide targeted repairs. I am interested in how these techniques can strengthen safety during pre-training and post-training, as well as through post-hoc verification. I am grateful to be advised by <a href="https://www.stevens.edu/profile/weiers">Prof. William Eiers</a>.
+          I am a Ph.D.&nbsp;student in Computer Science at <a href="https://www.stevens.edu">Stevens Institute of Technology</a>. My research explores neurosymbolic approaches to AI safety, combining formal methods with LLMs to uncover exploitable gaps, verify model outputs, and guide targeted repairs. I am interested in how these techniques can strengthen safety during pre-training and post-training, as well as through post-hoc verification. I am grateful to be advised by <a href="https://www.stevens.edu/profile/weiers">Prof.&nbsp;William Eiers</a>.
         </p>
         <p>
           Outside of research, I enjoy biking, hiking, and running.
@@ -1337,13 +1344,13 @@
       News
     </h2>
     <ul class="update-list">
-      <li><span class="date">Dec 2026</span>Our proposal <em>When Can an LLM's Financial Figures Be Trusted? Automated Verification with Certified Error Bounds</em> was awarded $100,000 in funding by <a href="https://www.stevens.edu/craft">CRAFT</a>, an NSF research center for financial technology. Yay!</li>
+      <li><span class="date">Dec 2026</span>Our proposal <em>When Can an LLM’s Financial Figures Be Trusted? Automated Verification with Certified Error Bounds</em> was awarded $100,000 in funding by <a href="https://www.stevens.edu/craft">CRAFT</a>, an NSF research center for financial technology. Yay!</li>
       <li><span class="date">Nov 2026</span><em>FormaFin: Verifiable Financial Analysis with Solver-Guided Reinforcement Learning</em> is out (<a href="https://arxiv.org/abs/2611.28881">arXiv</a>).</li>
       <li><span class="date">Jul 2026</span>Talk at AIMACS 2026 (Lisbon, Portugal): <em>Neurosymbolic Auditing of Natural-Language Software Requirements</em> (<a href="https://arxiv.org/abs/2605.13817">arXiv</a>).</li>
       <li><span class="date">Mar 2026</span>Presented <em>CloudFix</em> at SANER 2026 in Limassol, Cyprus.</li>
-      <li><span class="date">Mar 2026</span>Passed Ph.D. oral qualifying exam.</li>
+      <li><span class="date">Mar 2026</span>Passed Ph.D.&nbsp;oral qualifying exam.</li>
       <li><span class="date">Dec 2025</span>Paper accepted to <em>SANER 2026</em> (Research Track).</li>
-      <li><span class="date">May 2024</span>Passed Ph.D. written qualifying exam.</li>
+      <li><span class="date">May 2024</span>Passed Ph.D.&nbsp;written qualifying exam.</li>
       <li><span class="date">Aug 2021</span>Selected as a <em>Global UGRAD Scholar</em> by the U.S. Department of State.</li>
     </ul>
   </section>
@@ -1364,7 +1371,7 @@
         <div class="project-body">
           <h3>FormaFin</h3>
           <p>Trains small open models to turn loan covenants into formulas an SMT solver can check.</p>
-          <p class="project-result"><strong>94.8% accuracy on CovenantBench</strong> with a 7B model, above LLMs up to ten times larger.</p>
+          <p class="project-result"><strong>94.8% accuracy on CovenantBench</strong> with a 7B&nbsp;model, above LLMs up to ten times larger.</p>
           <div class="project-links">
             <a href="https://arxiv.org/abs/2611.28881">Paper</a>
             <a href="https://github.com/verifiedfinance/loan-agent">Code</a>
@@ -1408,7 +1415,7 @@
           </figure>
           <ul>
             <li>Across three model families, accuracy ranges from 92.6% to 96.8%.</li>
-            <li>Checking other LLMs' answers against the generated formulas catches 95.6% to 99.7% of their errors.</li>
+            <li>Checking other LLMs’ answers against the generated formulas catches 95.6% to 99.7% of their errors.</li>
             <li>The benchmark pairs real covenant clauses with constructed certificate figures, so it tests the computation rather than real compliance rates.</li>
           </ul>
         </div>
@@ -1491,7 +1498,7 @@
               </span>
             </button>
           </div>
-          <figcaption>Complete repair rates from <a href="https://arxiv.org/html/2512.09957v2#S5.T3">Table III</a>.</figcaption>
+          <figcaption>Complete repair rates from <a href="https://arxiv.org/html/2512.09957v2#S5.T3">Table&nbsp;III</a>.</figcaption>
         </figure>
         <div class="project-details" id="cloudfix-details">
           <p>Uses Quacky and Z3 to identify candidate faulty policy statements, asks an LLM for targeted edits, and checks each repaired policy against the request specifications.</p>
@@ -1586,9 +1593,9 @@
     </h2>
     <dl class="record-list">
       <dt class="date">Fall 2025</dt>
-      <dd>Teaching Assistant<span class="item-note">CS 559: Machine Learning: Fundamentals and Applications</span></dd>
+      <dd>Teaching Assistant<span class="item-note">CS&nbsp;559: Machine Learning: Fundamentals and Applications</span></dd>
       <dt class="date">Spring 2025</dt>
-      <dd>Teaching Assistant<span class="item-note">CS 501: Introduction to JAVA Programming</span></dd>
+      <dd>Teaching Assistant<span class="item-note">CS&nbsp;501: Introduction to JAVA Programming</span></dd>
     </dl>
   </section>
 
