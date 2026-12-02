@@ -50,23 +50,25 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Serif:wght@500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@500&amp;text=%E1%89%A4%E1%89%B4%E1%88%8D%E1%88%86%E1%88%8D&amp;display=swap" rel="stylesheet">
 
   <style>
     
     :root {
       color-scheme: light;
-      --bg: #ffffff;
-      --text: #171717;
-      --muted: #4a4a4a;
-      --border: #e3e0da;
-      --accent: #0077b6;
-      --accent-dark: #005f8f;
+      --bg: #fbfaf6;
+      --text: #16191d;
+      --muted: #4f555d;
+      --border: #e2ded3;
+      --rule: #c9c3b3;
+      --accent: #006ba6;
+      --accent-dark: #00527f;
+      --ok: #0a7a55;
+      --no: #b5482f;
       --surface: #ffffff;
-      --tint: #f4fbff;
-      --soft: #f7fbfd;
-      --hover: #f3fbff;
-      --highlight-border: #9fd7f1;
+      --hover: #f1f6f8;
+      --highlight-border: #9fcde3;
       --badge-text: #ffffff;
     }
 
@@ -76,11 +78,12 @@
       --text: #e7edf3;
       --muted: #b0becb;
       --border: #344452;
+      --rule: #51667a;
       --accent: #73c9f5;
       --accent-dark: #ade2ff;
+      --ok: #63d2a5;
+      --no: #e39079;
       --surface: #19232d;
-      --tint: #172c3c;
-      --soft: #1c2d3b;
       --hover: #243b4c;
       --highlight-border: #497b99;
       --badge-text: #111820;
@@ -93,11 +96,12 @@
       --text: #e7edf3;
       --muted: #b0becb;
       --border: #344452;
+      --rule: #51667a;
       --accent: #73c9f5;
       --accent-dark: #ade2ff;
+      --ok: #63d2a5;
+      --no: #e39079;
       --surface: #19232d;
-      --tint: #172c3c;
-      --soft: #1c2d3b;
       --hover: #243b4c;
       --highlight-border: #497b99;
       --badge-text: #111820;
@@ -117,9 +121,7 @@
     body {
       margin: 0;
       font-family: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background:
-        linear-gradient(180deg, var(--tint) 0, var(--bg) 420px),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.65;
       letter-spacing: 0;
@@ -170,6 +172,11 @@
       margin: 0;
     }
 
+    h1, h2, .site-mark {
+      font-family: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+      font-weight: 500;
+    }
+
     p {
       margin: 0 0 1rem;
     }
@@ -191,13 +198,13 @@
     }
 
     .site-mark {
-      color: var(--accent);
-      font-weight: 600;
+      color: var(--text);
+      font-size: 1.05rem;
       text-decoration: none;
     }
 
     .site-mark:hover {
-      color: var(--accent-dark);
+      color: var(--accent);
     }
 
     .site-links {
@@ -263,8 +270,7 @@
     }
 
     header {
-      padding: 3.4rem 0 2.25rem;
-      border-bottom: 1px solid var(--border);
+      padding: 3.4rem 0 0;
     }
 
   
@@ -289,39 +295,52 @@
       aspect-ratio: 1;
       object-fit: cover;
       box-sizing: border-box;
-      border-radius: 14px;
+      border-radius: 6px;
       border: 1px solid var(--border);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
     }
 
     .intro-copy h1 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 0.9rem;
       margin-bottom: 0.35rem;
-      color: var(--accent);
-      font-size: clamp(2.25rem, 5vw, 3.2rem);
+      font-size: clamp(2.3rem, 5vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
     }
 
     .intro-copy h1 span {
-      display: block;
-      margin-top: 0.25rem;
-      font-family: 'IBM Plex Sans', system-ui, sans-serif;
-      font-size: 1rem;
-      font-weight: 400;
-      color: var(--muted);
+      font-family: 'Noto Serif Ethiopic', 'Kefa', 'Nyala', serif;
+      font-size: 0.6em;
+      color: var(--accent);
+      letter-spacing: 0;
     }
 
     .role {
-      margin-bottom: 0.6rem;
-      font-size: 0.9rem;
+      margin-bottom: 1.1rem;
       color: var(--muted);
+      font-size: 0.95rem;
       line-height: 1.45;
     }
 
-    .manifesto {
-      margin-bottom: 0.75rem;
-      font-size: 0.97rem;
+    .pub-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
       font-weight: 500;
-      color: var(--text);
-      line-height: 1.5;
+      letter-spacing: 0.06em;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+
+    .intro-copy .manifesto {
+      margin-bottom: 1rem;
+      font-size: 1.28rem;
+      line-height: 1.42;
+    }
+
+    .manifesto strong {
+      font-weight: 600;
     }
 
     .intro-copy {
@@ -337,10 +356,8 @@
     .contact {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1.35rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
+      gap: 0.15rem 1.3rem;
+      margin-top: 1.2rem;
       font-size: 0.9rem;
     }
 
@@ -348,29 +365,84 @@
       display: inline-flex;
       align-items: center;
       gap: 0.38rem;
-      padding: 0.34rem 0.55rem;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--surface);
+      padding: 0.35rem 0;
       color: var(--text);
       font-weight: 500;
       line-height: 1;
       text-decoration: none;
-      transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
     }
 
     .contact a:hover {
-      border-color: var(--highlight-border);
-      background: var(--hover);
       color: var(--accent);
+    }
+
+    .contact a:hover span {
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .contact svg {
       width: 1rem;
       height: 1rem;
       flex: 0 0 auto;
-      color: var(--accent);
+      color: var(--muted);
       stroke-width: 1.9;
+    }
+
+    .branch-rule {
+      margin-top: 2.4rem;
+    }
+
+    .branch-rule svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .branch-rule .branch-narrow {
+      display: none;
+    }
+
+    .branch-dead {
+      stroke: var(--rule);
+      stroke-width: 1.25;
+    }
+
+    .branch-x {
+      stroke: var(--no);
+      stroke-width: 1.5;
+    }
+
+    .branch-live {
+      stroke: var(--text);
+      stroke-width: 1.5;
+    }
+
+    .branch-start {
+      fill: var(--bg);
+      stroke: var(--text);
+      stroke-width: 1.5;
+    }
+
+    .branch-end {
+      fill: var(--ok);
+    }
+
+    .branch-check {
+      stroke: var(--bg);
+      stroke-width: 1.9;
+    }
+
+    .branch-rule text {
+      fill: var(--muted);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
     .contact .brand-icon {
@@ -382,9 +454,7 @@
       padding: 3rem 0;
       border-bottom: 1px solid var(--border);
     }
-#updates {
-  padding: 2.3rem 0;
-}
+
     .section-pair {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -396,17 +466,66 @@
       border-bottom: 0;
     }
 
+    .section-pair.lead {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+    }
+
+    .section-pair.lead section {
+      padding-top: 2.4rem;
+    }
+
     .item-note {
       display: block;
       color: var(--muted);
       font-size: 0.92rem;
+      font-weight: 400;
       line-height: 1.5;
     }
 
     section h2 {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
       margin-bottom: 1.35rem;
-      font-size: 1.9rem;
+      font-size: 1.75rem;
       letter-spacing: -0.01em;
+    }
+
+    .h-icon {
+      flex: 0 0 auto;
+      width: 2.2rem;
+      height: 2.2rem;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .h-icon .solid {
+      fill: var(--accent);
+    }
+
+    .h-icon .line {
+      stroke: var(--accent);
+      stroke-width: 2.8;
+    }
+
+    .h-icon .ok {
+      stroke: var(--ok);
+      stroke-width: 2.6;
+    }
+
+    .h-icon .no {
+      stroke: var(--no);
+      stroke-width: 2.6;
+    }
+
+    .h-icon .dot {
+      fill: var(--ok);
+    }
+
+    .h-icon .cut {
+      stroke: var(--bg);
+      stroke-width: 2;
     }
 
     .section-note {
@@ -417,89 +536,70 @@
       line-height: 1.6;
     }
 
-    .interest-list,
     .update-list {
       list-style: none;
       margin: 0;
       padding: 0;
     }
 
-    .interest-list li {
-      padding: 0.28rem 0;
+    .record-list {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      align-items: baseline;
+      gap: 0.85rem 1.25rem;
+      margin: 0;
       font-size: 0.97rem;
+      line-height: 1.5;
+    }
+
+    .record-list dd {
+      margin: 0;
+      font-weight: 500;
     }
 
     .update-list {
-      margin-top: 0.25rem;
-      margin-left: 0.15rem;
-      padding-left: 1.35rem;
+      margin-top: 0.4rem;
+      margin-left: 0.3rem;
+      padding-left: 1.3rem;
       border-left: 1px solid var(--border);
     }
 
     .update-list li {
-  position: relative;
-  padding: 0.4rem 0;
-  font-size: 0.96rem;
-  color: var(--text);
-}
+      position: relative;
+      padding: 0 0 1.05rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .update-list li:last-child {
+      padding-bottom: 0;
+    }
 
     .update-list li::before {
       content: '';
       position: absolute;
-      left: calc(-1.35rem - 0.28rem);
-      top: 0.88rem;
-      width: 0.44rem;
-      height: 0.44rem;
-      border: 2px solid var(--bg);
+      left: calc(-1.3rem - 0.3rem - 0.5px);
+      top: 0.3rem;
+      width: 0.6rem;
+      height: 0.6rem;
+      border: 1.5px solid color-mix(in srgb, var(--muted) 60%, var(--bg));
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 1px var(--highlight-border);
+      background: var(--bg);
     }
 
-    .update-list .year-sep {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 0.08em;
-      margin-top: 0.65rem;
-      padding: 0.3rem 0 0.1rem;
-      pointer-events: none;
-    }
-
-    .update-list .year-sep:first-child {
-      margin-top: 0;
-    }
-
-    .update-list .year-sep::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    .update-list .year-sep::before {
-      display: none;
-    }
-
-    .update-list li:not(.year-sep) {
-      padding-left: 5.75rem;
-      text-indent: -5.75rem;
+    .update-list li:first-child::before {
+      border-color: var(--ok);
+      background: var(--ok);
     }
 
     .update-list .date {
-      display: inline-block;
-      width: 5.75rem;
-      text-indent: 0;
-      color: var(--accent-dark);
+      display: block;
+      margin-bottom: 0.1rem;
     }
+
 
     .project-list {
       display: grid;
-      gap: clamp(1.25rem, 3vw, 2rem);
     }
 
     .project {
@@ -507,23 +607,24 @@
       grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
       gap: 0 clamp(1.5rem, 3vw, 2.25rem);
       align-items: start;
-      padding: clamp(1rem, 2.8vw, 2rem);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-      transition: border-color 160ms ease, box-shadow 160ms ease;
+      padding: 2.25rem 0;
+      border-top: 1px solid var(--border);
     }
 
-    .project:hover {
-      border-color: var(--highlight-border);
-      box-shadow: 0 6px 24px rgba(0, 119, 182, 0.07);
+    .project:first-child {
+      padding-top: 0.35rem;
+      border-top: 0;
+    }
+
+    .project:last-child {
+      padding-bottom: 0;
     }
 
     .project h3 {
-      font-family: 'IBM Plex Sans', system-ui, sans-serif;
-      font-size: 1.3rem;
-      font-weight: 600;
-      line-height: 1.35;
+      font-family: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+      line-height: 1.25;
     }
 
     .project-body {
@@ -536,7 +637,7 @@
 
     .project p {
       max-width: 720px;
-      margin: 0.35rem 0 0;
+      margin: 0.5rem 0 0;
       color: var(--muted);
       font-size: 1rem;
       line-height: 1.6;
@@ -545,8 +646,8 @@
     .project-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.7rem;
-      margin-top: 0.7rem;
+      gap: 0.9rem;
+      margin-top: 0.85rem;
       font-size: 0.9rem;
     }
 
@@ -564,22 +665,44 @@
     }
 
     .project-result strong {
-      color: var(--accent-dark);
+      font-weight: 600;
     }
 
     .project-details {
-      margin-top: 1.25rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
+      margin-top: 1.1rem;
       font-size: 0.95rem;
     }
 
     .project-details summary {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
       width: fit-content;
       padding: 0.25rem 0;
-      color: var(--accent-dark);
-      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.9rem;
+      list-style: none;
       cursor: pointer;
+    }
+
+    .project-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .project-details summary::before {
+      content: '+';
+      width: 0.6rem;
+      font-family: 'IBM Plex Mono', monospace;
+      text-align: center;
+    }
+
+    .project-details[open] summary::before {
+      content: '\2212';
+    }
+
+    .project-details summary:hover,
+    .project-details[open] summary {
+      color: var(--text);
     }
 
     .project-details p {
@@ -613,19 +736,18 @@
       flex-direction: column;
       overflow: hidden;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 6px;
       background: var(--surface);
-      transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+      transition: border-color 160ms ease;
     }
 
     .figure-panel:hover,
     .figure-panel:focus-within {
       border-color: var(--highlight-border);
-      box-shadow: 0 14px 30px rgba(0, 119, 182, 0.12);
-      transform: translateY(-1px);
     }
 
     .figure-panel button {
+      position: relative;
       display: block;
       width: 100%;
       padding: 0;
@@ -645,11 +767,10 @@
       display: block;
       width: 100%;
       height: auto;
-      padding: 0.35rem;
+      padding: 0.6rem;
       object-fit: contain;
       background: #ffffff;
       box-sizing: border-box;
-      transition: transform 160ms ease;
     }
 
     :root[data-theme="dark"] .figure-panel img {
@@ -663,17 +784,20 @@
     }
 
     .zoom-indicator {
+      position: absolute;
+      right: 0.5rem;
+      bottom: 0.5rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 1.6rem;
-      height: 1.6rem;
-      border: 1px solid var(--highlight-border);
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--accent);
+      width: 1.7rem;
+      height: 1.7rem;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--badge-text);
+      opacity: 0;
       pointer-events: none;
-      transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+      transition: opacity 160ms ease;
     }
 
     .zoom-indicator svg {
@@ -684,34 +808,21 @@
 
     .figure-panel button:hover .zoom-indicator,
     .figure-panel button:focus-visible .zoom-indicator {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: var(--badge-text);
-      transform: scale(1.04);
+      opacity: 1;
     }
 
-    .figure-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.4rem 0.75rem;
-      border-top: 1px solid var(--border);
-      color: var(--accent-dark);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      line-height: 1;
-      text-transform: uppercase;
+    @media (hover: none) {
+      .zoom-indicator {
+        opacity: 0.85;
+      }
     }
 
     figcaption {
       max-width: 90ch;
-      margin-top: 0.85rem;
+      margin-top: 0.65rem;
       color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.6;
+      font-size: 0.85rem;
+      line-height: 1.55;
     }
 
     .image-modal {
@@ -783,10 +894,8 @@
     }
 
     .pub-label {
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.15rem;
       color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 700;
     }
 
     .pub h3 {
@@ -848,9 +957,15 @@
     }
 
     @media (max-width: 860px) {
-      .project {
+      .project,
+      .section-pair.lead {
         grid-template-columns: minmax(0, 1fr);
       }
+
+      .section-pair.lead section + section {
+        padding-top: 0;
+      }
+
 
       .project-figure {
         margin-top: 1.25rem;
@@ -869,12 +984,7 @@
         animation: none !important;
       }
 
-      .figure-panel:hover,
-      .figure-panel:focus-within,
-      .figure-panel button:hover .zoom-indicator,
-      .figure-panel button:focus-visible .zoom-indicator {
-        transform: none;
-      }
+      
     }
 
     @media (max-width: 720px) {
@@ -894,6 +1004,14 @@
         margin-left: auto;
       }
 
+      .branch-rule .branch-wide {
+        display: none;
+      }
+
+      .branch-rule .branch-narrow {
+        display: block;
+      }
+
       .section-pair {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -903,7 +1021,11 @@
       }
 
       header {
-        padding: 2.4rem 0 2.2rem;
+        padding: 2.4rem 0 0;
+      }
+
+      .branch-rule {
+        margin-top: 2rem;
       }
 
 
@@ -925,16 +1047,6 @@
         width: 180px;
         justify-self: center;
         margin-top: 0;
-      }
-
-      .update-list li:not(.year-sep) {
-        padding-left: 0;
-        text-indent: 0;
-      }
-
-      .update-list .date {
-        display: block;
-        width: auto;
       }
 
       .pub-links {
@@ -998,8 +1110,8 @@
     <a class="site-mark" href="#about">Bethel Hall</a>
     <div class="site-links">
       <a href="#publications">Publications</a>
-      <a href="#projects">Projects</a>
       <a href="#updates">News</a>
+      <a href="#projects">Projects</a>
       <a href="#teaching">Teaching</a>
       <a href="#service">Service</a>
       <a href="#contact">Contact</a>
@@ -1025,10 +1137,10 @@
       <div class="intro-copy">
         <h1>
           Bethel Hall
-          <span lang="am">(ቤቴል ሆል)</span>
+          <span lang="am">ቤቴል ሆል</span>
         </h1>
-        <div class="role">Ph.D. student in Computer Science · <a href="https://www.stevens.edu">Stevens Institute of Technology</a></div>
-        <div class="manifesto">I build neurosymbolic systems that make LLM outputs more reliable and verifiable.</div>
+        <div class="role">Ph.D. student in Computer Science at <a href="https://www.stevens.edu">Stevens Institute of Technology</a></div>
+        <p class="manifesto">I build neurosymbolic systems that make LLM outputs more <strong>reliable and verifiable</strong>.</p>
         <p>
           My research explores neurosymbolic approaches to AI safety, combining formal methods with LLMs to uncover exploitable gaps, verify model outputs, and guide targeted repairs. I am interested in how these techniques can strengthen safety during pre-training and post-training, as well as through post-hoc verification. I am grateful to be advised by <a href="https://www.stevens.edu/profile/weiers">Prof. William Eiers</a>.
         </p>
@@ -1084,11 +1196,43 @@
 
     </div>
 
+    <div class="branch-rule" aria-hidden="true">
+        <svg class="branch-wide" viewBox="0 0 940 72" focusable="false">
+          <path class="branch-dead" d="M 168,36 C 183,36 183,58 198,58 H 292 M 372,14 H 478 M 560,36 C 575,36 575,14 590,14 H 668 M 742,58 H 820" />
+          <path class="branch-x" d="M 288.5,54.5 l 7,7 M 288.5,61.5 l 7,-7 M 474.5,10.5 l 7,7 M 474.5,17.5 l 7,-7 M 664.5,10.5 l 7,7 M 664.5,17.5 l 7,-7 M 816.5,54.5 l 7,7 M 816.5,61.5 l 7,-7" />
+          <path class="branch-live" d="M 9,36 H 168 C 183,36 183,14 198,14 H 372 C 387,14 387,36 402,36 H 560 C 575,36 575,58 590,58 H 742 C 757,58 757,36 772,36 H 922" />
+          <circle class="branch-start" cx="5" cy="36" r="3.75" />
+          <circle class="branch-end" cx="930.5" cy="36" r="8.5" />
+          <path class="branch-check" d="M 926.5,36.25 l 2.9,2.9 l 5.2,-5.9" />
+          <text x="0" y="62" text-anchor="start">LLM output</text>
+          <text x="304" y="61.5" text-anchor="start">counterexample</text>
+          <text x="912" y="24" text-anchor="end">verified</text>
+        </svg>
+        <svg class="branch-narrow" viewBox="0 0 400 64" focusable="false">
+          <path class="branch-dead" d="M 84,32 C 94,32 94,52 104,52 H 150 M 176,12 H 222 M 248,32 C 258,32 258,12 268,12 H 300 M 316,52 H 352" />
+          <path class="branch-x" d="M 146.5,48.5 l 7,7 M 146.5,55.5 l 7,-7 M 218.5,8.5 l 7,7 M 218.5,15.5 l 7,-7 M 296.5,8.5 l 7,7 M 296.5,15.5 l 7,-7 M 348.5,48.5 l 7,7 M 348.5,55.5 l 7,-7" />
+          <path class="branch-live" d="M 9,32 H 84 C 94,32 94,12 104,12 H 176 C 186,12 186,32 196,32 H 248 C 258,32 258,52 268,52 H 316 C 326,52 326,32 336,32 H 382" />
+          <circle class="branch-start" cx="5" cy="32" r="3.75" />
+          <circle class="branch-end" cx="390.5" cy="32" r="8.5" />
+          <path class="branch-check" d="M 386.5,32.25 l 2.9,2.9 l 5.2,-5.9" />
+          <text x="0" y="57" text-anchor="start">LLM output</text>
+          <text x="374" y="21" text-anchor="end">verified</text>
+        </svg>
+    </div>
   </header>
 
   <main id="main-content" tabindex="-1">
+  <div class="section-pair lead">
   <section id="publications">
-    <h2>Publications</h2>
+    <h2>
+      <svg class="h-icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false">
+        <rect class="dot" x="10.5" y="3" width="17" height="20.5" rx="2.2" />
+        <rect class="solid cut" x="4.5" y="8" width="17.5" height="21" rx="2.2" />
+        <path class="cut" d="M9 14h8.5M9 18h8.5" />
+        <path class="cut" d="M9.2 23.300l2.2 2.2 4.3-4.8" />
+      </svg>
+      Publications
+    </h2>
 
     <div class="pub">
       <div class="pub-label">Preprint 2026</div>
@@ -1170,8 +1314,37 @@
 
   </section>
 
+  <section id="updates">
+    <h2>
+      <svg class="h-icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false">
+        <path class="solid" d="M3.5 13.500A1.5 1.5 0 0 1 5 12h4l8.3-5a1 1 0 0 1 1.5.900v16.200a1 1 0 0 1-1.5.900L9 20H5a1.5 1.5 0 0 1-1.5-1.500z" />
+        <path class="solid" d="M9.5 21.800h4.200v2.600a2.1 2.1 0 0 1-4.2 0z" />
+        <path class="ok" d="M22.8 12.300a5.2 5.2 0 0 1 0 7.400M26.2 8.800a10 10 0 0 1 0 14.4" />
+      </svg>
+      News
+    </h2>
+    <ul class="update-list">
+      <li><span class="date">Nov 2026</span><em>FormaFin: Verifiable Financial Analysis with Solver-Guided Reinforcement Learning</em> is out (<a href="https://arxiv.org/abs/2611.28881">arXiv</a>).</li>
+      <li><span class="date">Jul 2026</span>Virtual talk at AIMACS 2026 (Lisbon, Portugal): <em>Neurosymbolic Auditing of Natural-Language Software Requirements</em> (<a href="https://arxiv.org/abs/2605.13817">arXiv</a>).</li>
+      <li><span class="date">Mar 2026</span>Presented <em>CloudFix</em> virtually at SANER 2026 in Limassol, Cyprus.</li>
+      <li><span class="date">Mar 2026</span>Passed Ph.D. oral qualifying exam.</li>
+      <li><span class="date">Dec 2025</span>Paper accepted to <em>SANER 2026</em> (Research Track).</li>
+      <li><span class="date">May 2024</span>Passed Ph.D. written qualifying exam.</li>
+      <li><span class="date">Aug 2021</span>Selected as a <em>Global UGRAD Scholar</em> by the U.S. Department of State.</li>
+    </ul>
+  </section>
+  </div>
+
   <section id="projects">
-    <h2>Projects</h2>
+    <h2>
+      <svg class="h-icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false">
+        <path class="line" d="M7 16h4c4.5 0 3.5-8 8-8h2.500M11 16c4.5 0 3.5 8 8 8h1.5" />
+        <circle class="solid" cx="5.5" cy="16" r="3.4" />
+        <circle class="dot" cx="25.8" cy="8" r="4.4" />
+        <path class="no" d="M23 21.300l5.4 5.400M23 26.700l5.4-5.4" />
+      </svg>
+      Projects
+    </h2>
     <div class="project-list">
       <article class="project" id="formafin">
         <div class="project-body">
@@ -1188,16 +1361,13 @@
           <div class="figure-panel">
             <button type="button" class="image-open" data-full="images/web_fig/formafin_res.png" data-caption="FormaFin: results" aria-label="Enlarge FormaFin results figure" aria-haspopup="dialog">
               <img src="images/web_fig/thumbs/formafin_res.webp" width="1200" height="441" loading="lazy" decoding="async" alt="Training curves for three reinforcement-learning rewards: FormaFin's solver-test reward reaches 94.8% benchmark accuracy with 80.9% of formulas proven equivalent, versus 91.4% and 76.0% with an LLM-judge reward.">
-              <span class="figure-label">
-                <span>Results</span>
-                <span class="zoom-indicator" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <circle cx="10.5" cy="10.5" r="4.5" />
-                    <path d="m14 14 4 4" />
-                    <path d="M10.5 8v5" />
-                    <path d="M8 10.5h5" />
-                  </svg>
-                </span>
+              <span class="zoom-indicator" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <circle cx="10.5" cy="10.5" r="4.5" />
+                  <path d="m14 14 4 4" />
+                  <path d="M10.5 8v5" />
+                  <path d="M8 10.5h5" />
+                </svg>
               </span>
             </button>
           </div>
@@ -1210,16 +1380,13 @@
             <div class="figure-panel">
               <button type="button" class="image-open" data-full="images/web_fig/method_formafin.png" data-caption="FormaFin: method" aria-label="Enlarge FormaFin method figure" aria-haspopup="dialog">
                 <img src="images/web_fig/thumbs/method_formafin.webp" width="1200" height="518" loading="lazy" decoding="async" alt="FormaFin pipeline: teacher distillation trains a small model, solver-tested rewards refine it with reinforcement learning, and equivalence checks decide which formulas are deployed or sent to an analyst.">
-                <span class="figure-label">
-                  <span>Method</span>
-                  <span class="zoom-indicator" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                      <circle cx="10.5" cy="10.5" r="4.5" />
-                      <path d="m14 14 4 4" />
-                      <path d="M10.5 8v5" />
-                      <path d="M8 10.5h5" />
-                    </svg>
-                  </span>
+                <span class="zoom-indicator" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="10.5" cy="10.5" r="4.5" />
+                    <path d="m14 14 4 4" />
+                    <path d="M10.5 8v5" />
+                    <path d="M8 10.5h5" />
+                  </svg>
                 </span>
               </button>
             </div>
@@ -1246,16 +1413,13 @@
           <div class="figure-panel">
             <button type="button" class="image-open" data-full="images/web_fig/verimed_res.png" data-caption="VeriMed: results" aria-label="Enlarge VeriMed results figure" aria-haspopup="dialog">
               <img src="images/web_fig/thumbs/verimed_res.webp" width="1200" height="401" loading="lazy" decoding="async" alt="SMT-verified answers increase from 36 of 65 safety questions before repair to 64 of 65 with counterexample-guided repair.">
-              <span class="figure-label">
-                <span>Results</span>
-                <span class="zoom-indicator" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <circle cx="10.5" cy="10.5" r="4.5" />
-                    <path d="m14 14 4 4" />
-                    <path d="M10.5 8v5" />
-                    <path d="M8 10.5h5" />
-                  </svg>
-                </span>
+              <span class="zoom-indicator" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <circle cx="10.5" cy="10.5" r="4.5" />
+                  <path d="m14 14 4 4" />
+                  <path d="M10.5 8v5" />
+                  <path d="M8 10.5h5" />
+                </svg>
               </span>
             </button>
           </div>
@@ -1268,16 +1432,13 @@
             <div class="figure-panel">
               <button type="button" class="image-open" data-full="images/web_fig/method_verimed.png" data-caption="VeriMed: method" aria-label="Enlarge VeriMed method figure" aria-haspopup="dialog">
                 <img src="images/web_fig/thumbs/method_verimed.webp" width="1200" height="509" loading="lazy" decoding="async" alt="VeriMed workflow: sample formal encodings, detect disagreements with SMT, refine requirements, verify properties, and answer queries.">
-                <span class="figure-label">
-                  <span>Method</span>
-                  <span class="zoom-indicator" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                      <circle cx="10.5" cy="10.5" r="4.5" />
-                      <path d="m14 14 4 4" />
-                      <path d="M10.5 8v5" />
-                      <path d="M8 10.5h5" />
-                    </svg>
-                  </span>
+                <span class="zoom-indicator" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="10.5" cy="10.5" r="4.5" />
+                    <path d="m14 14 4 4" />
+                    <path d="M10.5 8v5" />
+                    <path d="M8 10.5h5" />
+                  </svg>
                 </span>
               </button>
             </div>
@@ -1305,16 +1466,13 @@
           <div class="figure-panel">
             <button type="button" class="image-open" data-full="images/web_fig/cloudfix_repair_rates.svg" data-caption="CloudFix: results" aria-label="Enlarge CloudFix results figure" aria-haspopup="dialog">
               <img src="images/web_fig/cloudfix_repair_rates.svg" width="1200" height="600" loading="lazy" decoding="async" alt="Complete repair rates for baseline versus CloudFix: 48.2% versus 84.0% with 10 requests; 52.8% versus 60.3% with 20; 22.3% versus 54.3% with 30; 0.0% versus 2.5% with 50. Each experiment uses 282 AWS policies.">
-              <span class="figure-label">
-                <span>Results</span>
-                <span class="zoom-indicator" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <circle cx="10.5" cy="10.5" r="4.5" />
-                    <path d="m14 14 4 4" />
-                    <path d="M10.5 8v5" />
-                    <path d="M8 10.5h5" />
-                  </svg>
-                </span>
+              <span class="zoom-indicator" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <circle cx="10.5" cy="10.5" r="4.5" />
+                  <path d="m14 14 4 4" />
+                  <path d="M10.5 8v5" />
+                  <path d="M8 10.5h5" />
+                </svg>
               </span>
             </button>
           </div>
@@ -1327,16 +1485,13 @@
             <div class="figure-panel">
               <button type="button" class="image-open" data-full="images/web_fig/method_cloudfix.jpg" data-caption="CloudFix: method" aria-label="Enlarge CloudFix method figure" aria-haspopup="dialog">
                 <img src="images/web_fig/thumbs/method_cloudfix.webp" width="1200" height="552" loading="lazy" decoding="async" alt="CloudFix loop: check a policy against request specifications, localize faults, generate an LLM repair, and check the revised policy.">
-                <span class="figure-label">
-                  <span>Method</span>
-                  <span class="zoom-indicator" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                      <circle cx="10.5" cy="10.5" r="4.5" />
-                      <path d="m14 14 4 4" />
-                      <path d="M10.5 8v5" />
-                      <path d="M8 10.5h5" />
-                    </svg>
-                  </span>
+                <span class="zoom-indicator" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="10.5" cy="10.5" r="4.5" />
+                    <path d="m14 14 4 4" />
+                    <path d="M10.5 8v5" />
+                    <path d="M8 10.5h5" />
+                  </svg>
                 </span>
               </button>
             </div>
@@ -1363,16 +1518,13 @@
           <div class="figure-panel">
             <button type="button" class="image-open" data-full="images/web_fig/pol_res.png" data-caption="PolicySummarizer: results" aria-label="Enlarge PolicySummarizer results figure" aria-haspopup="dialog">
               <img src="images/web_fig/thumbs/pol_res.webp" width="1200" height="627" loading="lazy" decoding="async" alt="Comparison of regex sizes and processing times for extracted DFAs, LLM-assisted sample summaries, and direct regex simplification across AWS, Azure, and Google Cloud.">
-              <span class="figure-label">
-                <span>Results</span>
-                <span class="zoom-indicator" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <circle cx="10.5" cy="10.5" r="4.5" />
-                    <path d="m14 14 4 4" />
-                    <path d="M10.5 8v5" />
-                    <path d="M8 10.5h5" />
-                  </svg>
-                </span>
+              <span class="zoom-indicator" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <circle cx="10.5" cy="10.5" r="4.5" />
+                  <path d="m14 14 4 4" />
+                  <path d="M10.5 8v5" />
+                  <path d="M8 10.5h5" />
+                </svg>
               </span>
             </button>
           </div>
@@ -1385,16 +1537,13 @@
             <div class="figure-panel">
               <button type="button" class="image-open" data-full="images/web_fig/method_pol.png" data-caption="PolicySummarizer: method" aria-label="Enlarge PolicySummarizer method figure" aria-haspopup="dialog">
                 <img src="images/web_fig/thumbs/method_pol.webp" width="1200" height="445" loading="lazy" decoding="async" alt="PolicySummarizer derives a policy automaton and regular expression before using an LLM to simplify the characterization.">
-                <span class="figure-label">
-                  <span>Method</span>
-                  <span class="zoom-indicator" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                      <circle cx="10.5" cy="10.5" r="4.5" />
-                      <path d="m14 14 4 4" />
-                      <path d="M10.5 8v5" />
-                      <path d="M8 10.5h5" />
-                    </svg>
-                  </span>
+                <span class="zoom-indicator" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="10.5" cy="10.5" r="4.5" />
+                    <path d="m14 14 4 4" />
+                    <path d="M10.5 8v5" />
+                    <path d="M8 10.5h5" />
+                  </svg>
                 </span>
               </button>
             </div>
@@ -1410,38 +1559,38 @@
     </div>
   </section>
 
-  <section id="updates">
-    <h2>News</h2>
-    <ul class="update-list">
-      <li class="year-sep">2026</li>
-      <li><span class="date">Nov 2026</span><em>FormaFin: Verifiable Financial Analysis with Solver-Guided Reinforcement Learning</em> is out (<a href="https://arxiv.org/abs/2611.28881">arXiv</a>).</li>
-      <li><span class="date">Jul 2026</span>Virtual talk at AIMACS 2026 (Lisbon, Portugal): <em>Neurosymbolic Auditing of Natural-Language Software Requirements</em> (<a href="https://arxiv.org/abs/2605.13817">arXiv</a>).</li>
-      <li><span class="date">Mar 2026</span>Presented <em>CloudFix</em> virtually at SANER 2026 in Limassol, Cyprus.</li>
-      <li><span class="date">Mar 2026</span>Passed Ph.D. oral qualifying exam.</li>
-      <li class="year-sep">2025</li>
-      <li><span class="date">Dec 2025</span>Paper accepted to <em>SANER 2026</em> (Research Track).</li>
-      <li class="year-sep">2024</li>
-      <li><span class="date">May 2024</span>Passed Ph.D. written qualifying exam.</li>
-      <li class="year-sep">2021</li>
-      <li><span class="date">Aug 2021</span>Selected as a <em>Global UGRAD Scholar</em> by the U.S. Department of State.</li>
-    </ul>
-  </section>
   <div class="section-pair">
   <section id="teaching">
-    <h2>Teaching</h2>
-    <ul class="interest-list">
-      <li><strong>Fall 2025</strong> · Teaching Assistant<span class="item-note">CS 559: Machine Learning: Fundamentals and Applications</span></li>
-      <li><strong>Spring 2025</strong> · Teaching Assistant<span class="item-note">CS 501: Introduction to JAVA Programming</span></li>
-    </ul>
+    <h2>
+      <svg class="h-icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false">
+        <path class="solid" d="M14.9 5.600a2.6 2.6 0 0 1 2.2 0l12.3 5.700a1 1 0 0 1 0 1.800l-12.3 5.700a2.6 2.6 0 0 1-2.2 0L2.6 13.100a1 1 0 0 1 0-1.800z" />
+        <path class="solid" d="M7.5 17.800v3.900c0 2.1 3.8 3.9 8.5 3.900s8.5-1.8 8.5-3.900v-3.900l-6.6 3.100a4.5 4.5 0 0 1-3.8 0z" />
+        <path class="ok" d="M28.7 14.500v6.2" />
+        <circle class="dot" cx="28.7" cy="22.7" r="2.1" />
+      </svg>
+      Teaching
+    </h2>
+    <dl class="record-list">
+      <dt class="date">Fall 2025</dt>
+      <dd>Teaching Assistant<span class="item-note">CS 559: Machine Learning: Fundamentals and Applications</span></dd>
+      <dt class="date">Spring 2025</dt>
+      <dd>Teaching Assistant<span class="item-note">CS 501: Introduction to JAVA Programming</span></dd>
+    </dl>
   </section>
 
   <section id="service">
-    <h2>Professional Service</h2>
-    <ul class="interest-list">
-      <li><strong>NeurIPS 2026</strong> · Reviewer</li>
-      <li><strong>ICAIF 2026</strong> · Reviewer</li>
-      <li><strong>AIFT 2026</strong> · Reviewer</li>
-    </ul>
+    <h2>
+      <svg class="h-icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false">
+        <circle class="line" cx="13.5" cy="13.5" r="9.2" />
+        <path class="line" d="M20.8 20.800l7 7" />
+        <path class="ok" d="M9.3 13.800l3 3 5.3-6" />
+      </svg>
+      Professional Service
+    </h2>
+    <dl class="record-list">
+      <dt class="date">2026</dt>
+      <dd>Reviewer<span class="item-note">NeurIPS, ICAIF, AIFT</span></dd>
+    </dl>
   </section>
   </div>
   </main>
