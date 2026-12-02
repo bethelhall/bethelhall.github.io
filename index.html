@@ -962,8 +962,16 @@
 
     .pub-links {
       display: inline;
-      margin-left: 0.6rem;
       font-size: 0.85rem;
+    }
+
+    .pub-venue + .pub-links {
+      margin-left: 0.6rem;
+    }
+
+    .pub-authors + .pub-links {
+      display: block;
+      margin-top: 0.2rem;
     }
 
     .pub-links a {
@@ -1224,19 +1232,21 @@
           <circle class="branch-start" cx="5" cy="36" r="3.75" />
           <circle class="branch-end" cx="930.5" cy="36" r="8.5" />
           <path class="branch-check" d="M 926.5,36.25 l 2.9,2.9 l 5.2,-5.9" />
-          <text x="0" y="62" text-anchor="start">LLM output</text>
-          <text x="304" y="61.5" text-anchor="start">counterexample</text>
-          <text x="912" y="24" text-anchor="end">verified</text>
+          <text x="0" y="62" text-anchor="start">AI reasoning</text>
+          <text x="304" y="61.5" text-anchor="start">Counterexamples</text>
+          <text x="666" y="46" text-anchor="middle">Formal verification</text>
+          <text x="912" y="24" text-anchor="end">Verifiable AI</text>
         </svg>
-        <svg class="branch-narrow" viewBox="0 0 400 64" focusable="false">
-          <path class="branch-dead" d="M 84,32 C 94,32 94,52 104,52 H 150 M 176,12 H 222 M 248,32 C 258,32 258,12 268,12 H 300 M 316,52 H 352" />
-          <path class="branch-x" d="M 146.5,48.5 l 7,7 M 146.5,55.5 l 7,-7 M 218.5,8.5 l 7,7 M 218.5,15.5 l 7,-7 M 296.5,8.5 l 7,7 M 296.5,15.5 l 7,-7 M 348.5,48.5 l 7,7 M 348.5,55.5 l 7,-7" />
-          <path class="branch-live" d="M 9,32 H 84 C 94,32 94,12 104,12 H 176 C 186,12 186,32 196,32 H 248 C 258,32 258,52 268,52 H 316 C 326,52 326,32 336,32 H 382" />
-          <circle class="branch-start" cx="5" cy="32" r="3.75" />
-          <circle class="branch-end" cx="390.5" cy="32" r="8.5" />
-          <path class="branch-check" d="M 386.5,32.25 l 2.9,2.9 l 5.2,-5.9" />
-          <text x="0" y="57" text-anchor="start">LLM output</text>
-          <text x="374" y="21" text-anchor="end">verified</text>
+        <svg class="branch-narrow" viewBox="0 0 400 88" focusable="false">
+          <path class="branch-dead" d="M 70,46 C 80,46 80,66 90,66 H 128 M 150,26 H 196 M 214,46 C 224,46 224,26 234,26 H 262 M 286,66 H 322" />
+          <path class="branch-x" d="M 124.5,62.5 l 7,7 M 124.5,69.5 l 7,-7 M 192.5,22.5 l 7,7 M 192.5,29.5 l 7,-7 M 258.5,22.5 l 7,7 M 258.5,29.5 l 7,-7 M 318.5,62.5 l 7,7 M 318.5,69.5 l 7,-7" />
+          <path class="branch-live" d="M 9,46 H 70 C 80,46 80,26 90,26 H 150 C 160,26 160,46 170,46 H 214 C 224,46 224,66 234,66 H 286 C 296,66 296,46 306,46 H 382" />
+          <circle class="branch-start" cx="5" cy="46" r="3.75" />
+          <circle class="branch-end" cx="390.5" cy="46" r="8.5" />
+          <path class="branch-check" d="M 386.5,46.25 l 2.9,2.9 l 5.2,-5.9" />
+          <text x="0" y="9" text-anchor="start">AI reasoning</text>
+          <text x="400" y="9" text-anchor="end">Verifiable AI</text>
+          <text x="200" y="86" text-anchor="middle">Formal verification</text>
         </svg>
     </div>
   </header>
@@ -1262,7 +1272,6 @@
         </a>
       </h3>
       <div class="pub-authors"><strong>Bethel Hall</strong>, William Eiers</div>
-      <div class="pub-venue"><em>arXiv preprint arXiv:2611.28881</em>, 2026</div>
       <div class="pub-links">
         <a href="https://arxiv.org/abs/2611.28881">Paper</a>
         <a href="https://github.com/verifiedfinance/loan-agent">Code</a>
@@ -1279,7 +1288,6 @@
         </a>
       </h3>
       <div class="pub-authors"><strong>Bethel Hall</strong>, Sachi Shome, William Eiers</div>
-      <div class="pub-venue"><em>arXiv preprint arXiv:2608.10213</em>, 2026</div>
       <div class="pub-links">
         <a href="https://arxiv.org/abs/2608.10213">Paper</a>
       </div>
@@ -1293,7 +1301,6 @@
         </a>
       </h3>
       <div class="pub-authors"><strong>Bethel Hall</strong>, William Eiers</div>
-      <div class="pub-venue"><em>arXiv preprint arXiv:2605.13817</em>, 2026</div>
       <div class="pub-links">
         <a href="https://arxiv.org/abs/2605.13817">Paper</a>
         <a href="#verimed">Project</a>
