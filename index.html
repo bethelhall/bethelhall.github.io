@@ -172,7 +172,7 @@
       margin: 0;
     }
 
-    h1, h2, .site-mark {
+    h1, h2 {
       font-family: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
       font-weight: 500;
     }
@@ -197,24 +197,13 @@
       font-size: 0.9rem;
     }
 
-    .site-mark {
-      color: var(--text);
-      font-size: 1.05rem;
-      text-decoration: none;
-    }
-
-    .site-mark:hover {
-      color: var(--accent);
-    }
-
     .site-links {
       display: flex;
       flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 0.9rem;
+      align-items: center;
+      gap: 0.2rem 1.6rem;
+      min-width: 0;
     }
-
-    .site-links { align-items: center; margin-left: auto; }
 
     .theme-toggle {
       display: inline-flex;
@@ -261,11 +250,20 @@
     }
 
     .site-links a {
+      padding: 0.4rem 0;
+      border-bottom: 2px solid transparent;
       color: var(--muted);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       text-decoration: none;
+      transition: color 160ms ease, border-color 160ms ease;
     }
 
     .site-links a:hover {
+      border-bottom-color: var(--ok);
       color: var(--text);
     }
 
@@ -304,7 +302,7 @@
       flex-wrap: wrap;
       align-items: baseline;
       gap: 0 0.9rem;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.9rem;
       font-size: clamp(2.3rem, 5vw, 3.1rem);
       line-height: 1.15;
       letter-spacing: -0.01em;
@@ -315,13 +313,6 @@
       font-size: 0.6em;
       color: var(--accent);
       letter-spacing: 0;
-    }
-
-    .role {
-      margin-bottom: 1.1rem;
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.45;
     }
 
     .pub-label {
@@ -988,22 +979,6 @@
     }
 
     @media (max-width: 720px) {
-      .site-nav {
-        flex-wrap: wrap;
-        row-gap: 0.6rem;
-      }
-
-      .site-links {
-        order: 3;
-        flex-basis: 100%;
-        margin-left: 0;
-        justify-content: flex-start;
-      }
-
-      .theme-toggle {
-        margin-left: auto;
-      }
-
       .branch-rule .branch-wide {
         display: none;
       }
@@ -1057,10 +1032,7 @@
 
     @media (max-width: 480px) {
       .site-links {
-        display: grid;
-        grid-template-columns: repeat(3, auto);
-        justify-content: start;
-        gap: 0.35rem 1.75rem;
+        column-gap: 1.25rem;
       }
     }
   </style>
@@ -1107,7 +1079,6 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div class="container">
   <nav class="site-nav" aria-label="Primary navigation">
-    <a class="site-mark" href="#about">Bethel Hall</a>
     <div class="site-links">
       <a href="#publications">Publications</a>
       <a href="#updates">News</a>
@@ -1139,10 +1110,9 @@
           Bethel Hall
           <span lang="am">ቤቴል ሆል</span>
         </h1>
-        <div class="role">Ph.D. student in Computer Science at <a href="https://www.stevens.edu">Stevens Institute of Technology</a></div>
         <p class="manifesto">I build neurosymbolic systems that make LLM outputs more <strong>reliable and verifiable</strong>.</p>
         <p>
-          My research explores neurosymbolic approaches to AI safety, combining formal methods with LLMs to uncover exploitable gaps, verify model outputs, and guide targeted repairs. I am interested in how these techniques can strengthen safety during pre-training and post-training, as well as through post-hoc verification. I am grateful to be advised by <a href="https://www.stevens.edu/profile/weiers">Prof. William Eiers</a>.
+          I am a Ph.D. student in Computer Science at <a href="https://www.stevens.edu">Stevens Institute of Technology</a>. My research explores neurosymbolic approaches to AI safety, combining formal methods with LLMs to uncover exploitable gaps, verify model outputs, and guide targeted repairs. I am interested in how these techniques can strengthen safety during pre-training and post-training, as well as through post-hoc verification. I am grateful to be advised by <a href="https://www.stevens.edu/profile/weiers">Prof. William Eiers</a>.
         </p>
         <p>
           Outside of research, I enjoy biking, hiking, and running.

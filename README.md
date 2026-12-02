@@ -32,7 +32,9 @@ The CloudFix repair-rate chart uses the complete-repair percentages from [Table 
 
 Use concise copy without em dashes. Keep the visible footer update date aligned with substantive content changes.
 
-The current CV is `data/resume_bethel.pdf`. Keep its link in `sitemap.xml` aligned with the homepage and update the sitemap's modification date when publishing content changes.
+The current CV is `data/bethel_hall.pdf`, the only file in `data/`. Keep its link in `sitemap.xml` aligned with the homepage and update the sitemap's modification date when publishing content changes.
+
+The homepage writes the email address as `bhall2 [at] stevens dot edu` to keep it away from address harvesters. Avoid `mailto:` links on the page.
 
 ## Attribution
 
