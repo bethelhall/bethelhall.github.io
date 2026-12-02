@@ -181,6 +181,14 @@
       margin: 0 0 1rem;
     }
 
+    h1, h2, h3, .manifesto {
+      text-wrap: balance;
+    }
+
+    p, li, dd, figcaption {
+      text-wrap: pretty;
+    }
+
     .container {
   width: min(100% - 2.5rem, 940px);
   margin: 0 auto;
@@ -188,13 +196,29 @@
 }
 
     .site-nav {
+      position: relative;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      padding: 1.25rem 0;
-      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 0 1.5rem;
       font-size: 0.9rem;
+    }
+
+    .site-nav::after,
+    main > .section-pair:last-child::after {
+      --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 8'%3E%3Cpath d='M0 4Q7 -1 14 4T28 4' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E");
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 8px;
+      background: var(--rule);
+      -webkit-mask: var(--wave) left center / 28px 8px;
+      mask: var(--wave) left center / 28px 8px;
+      -webkit-mask-repeat: round no-repeat;
+      mask-repeat: round no-repeat;
     }
 
     .site-links {
@@ -251,7 +275,6 @@
 
     .site-links a {
       padding: 0.4rem 0;
-      border-bottom: 2px solid transparent;
       color: var(--muted);
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.72rem;
@@ -259,12 +282,14 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       text-decoration: none;
-      transition: color 160ms ease, border-color 160ms ease;
+      transition: color 160ms ease;
     }
 
     .site-links a:hover {
-      border-bottom-color: var(--ok);
       color: var(--text);
+      text-decoration: underline wavy var(--ok);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 6px;
     }
 
     header {
@@ -457,6 +482,11 @@
       border-bottom: 0;
     }
 
+    main > .section-pair:last-child {
+      position: relative;
+      border-bottom: 0;
+    }
+
     .section-pair.lead {
       grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
     }
@@ -622,10 +652,6 @@
       min-width: 0;
     }
 
-    .project-details {
-      grid-column: 1 / -1;
-    }
-
     .project p {
       max-width: 720px;
       margin: 0.5rem 0 0;
@@ -659,41 +685,48 @@
       font-weight: 600;
     }
 
-    .project-details {
-      margin-top: 1.1rem;
-      font-size: 0.95rem;
-    }
-
-    .project-details summary {
+    .details-toggle {
       display: flex;
       align-items: baseline;
       gap: 0.55rem;
-      width: fit-content;
+      margin-top: 0.7rem;
       padding: 0.25rem 0;
+      border: 0;
+      background: none;
       color: var(--muted);
+      font: inherit;
       font-size: 0.9rem;
-      list-style: none;
       cursor: pointer;
     }
 
-    .project-details summary::-webkit-details-marker {
+    .details-toggle[hidden] {
       display: none;
     }
 
-    .project-details summary::before {
+    .details-toggle::before {
       content: '+';
       width: 0.6rem;
       font-family: 'IBM Plex Mono', monospace;
       text-align: center;
     }
 
-    .project-details[open] summary::before {
+    .details-toggle[aria-expanded="true"]::before {
       content: '\2212';
     }
 
-    .project-details summary:hover,
-    .project-details[open] summary {
+    .details-toggle:hover,
+    .details-toggle[aria-expanded="true"] {
       color: var(--text);
+    }
+
+    .project-details {
+      grid-column: 1 / -1;
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .project-details > p:first-child {
+      margin-top: 0;
     }
 
     .project-details p {
@@ -959,7 +992,13 @@
 
 
       .project-figure {
+        order: 3;
         margin-top: 1.25rem;
+      }
+
+      .project-details {
+        order: 2;
+        margin-top: 0.75rem;
       }
     }
 
@@ -1294,6 +1333,7 @@
       News
     </h2>
     <ul class="update-list">
+      <li><span class="date">Dec 2026</span>Our proposal <em>When Can an LLM's Financial Figures Be Trusted? Automated Verification with Certified Error Bounds</em> was awarded $100,000 in funding by <a href="https://www.stevens.edu/craft">CRAFT</a>, an NSF research center for financial technology. Yay!</li>
       <li><span class="date">Nov 2026</span><em>FormaFin: Verifiable Financial Analysis with Solver-Guided Reinforcement Learning</em> is out (<a href="https://arxiv.org/abs/2611.28881">arXiv</a>).</li>
       <li><span class="date">Jul 2026</span>Virtual talk at AIMACS 2026 (Lisbon, Portugal): <em>Neurosymbolic Auditing of Natural-Language Software Requirements</em> (<a href="https://arxiv.org/abs/2605.13817">arXiv</a>).</li>
       <li><span class="date">Mar 2026</span>Presented <em>CloudFix</em> virtually at SANER 2026 in Limassol, Cyprus.</li>
@@ -1326,6 +1366,7 @@
             <a href="https://github.com/verifiedfinance/loan-agent">Code</a>
             <a href="https://huggingface.co/bethelhall/formafin">Model</a>
           </div>
+          <button class="details-toggle" type="button" aria-expanded="false" aria-controls="formafin-details" hidden>Method and supporting results</button>
         </div>
         <figure class="project-figure">
           <div class="figure-panel">
@@ -1343,8 +1384,7 @@
           </div>
           <figcaption>Solver tests outperform an LLM judge as the training reward.</figcaption>
         </figure>
-        <details class="project-details">
-          <summary>Method and supporting results</summary>
+        <div class="project-details" id="formafin-details">
           <p>Distills teacher formulas into a small model, then refines it with reinforcement learning rewarded by Z3 tests at every stated limit.</p>
           <figure class="method-figure">
             <div class="figure-panel">
@@ -1367,7 +1407,7 @@
             <li>Checking other LLMs' answers against the generated formulas catches 95.6% to 99.7% of their errors.</li>
             <li>The benchmark pairs real covenant clauses with constructed certificate figures, so it tests the computation rather than real compliance rates.</li>
           </ul>
-        </details>
+        </div>
       </article>
 
       <article class="project" id="verimed">
@@ -1378,6 +1418,7 @@
           <div class="project-links">
             <a href="https://arxiv.org/abs/2605.13817">Paper</a>
           </div>
+          <button class="details-toggle" type="button" aria-expanded="false" aria-controls="verimed-details" hidden>Method and supporting results</button>
         </div>
         <figure class="project-figure">
           <div class="figure-panel">
@@ -1395,8 +1436,7 @@
           </div>
           <figcaption>SMT-verified answers rise from 36 of 65 safety questions before repair to 64 of 65 with counterexample-guided repair.</figcaption>
         </figure>
-        <details class="project-details">
-          <summary>Method and supporting results</summary>
+        <div class="project-details" id="verimed-details">
           <p>Generates formal encodings of natural-language requirements, checks for disagreements, and uses counterexamples to refine the requirements and answer safety questions.</p>
           <figure class="method-figure">
             <div class="figure-panel">
@@ -1419,7 +1459,7 @@
             <li>Clarification brought 12 flagged requirements into agreement across the sampled encodings.</li>
             <li>Verification is relative to the generated formal model; it does not prove complete faithfulness to human intent.</li>
           </ul>
-        </details>
+        </div>
       </article>
 
       <article class="project" id="cloudfix">
@@ -1431,6 +1471,7 @@
             <a href="https://arxiv.org/abs/2512.09957">Paper</a>
             <a href="https://github.com/bethelhall/fixmypolicy">Code</a>
           </div>
+          <button class="details-toggle" type="button" aria-expanded="false" aria-controls="cloudfix-details" hidden>Method and supporting results</button>
         </div>
         <figure class="project-figure">
           <div class="figure-panel">
@@ -1448,8 +1489,7 @@
           </div>
           <figcaption>Complete repair rates from <a href="https://arxiv.org/html/2512.09957v2#S5.T3">Table III</a>.</figcaption>
         </figure>
-        <details class="project-details">
-          <summary>Method and supporting results</summary>
+        <div class="project-details" id="cloudfix-details">
           <p>Uses Quacky and Z3 to identify candidate faulty policy statements, asks an LLM for targeted edits, and checks each repaired policy against the request specifications.</p>
           <figure class="method-figure">
             <div class="figure-panel">
@@ -1471,7 +1511,7 @@
             <li>With 30 request specifications, full repair was 54.3% versus 22.3% for the baseline, more than twice the baseline rate.</li>
             <li>Full repair means satisfying every supplied request specification, not every possible request.</li>
           </ul>
-        </details>
+        </div>
       </article>
 
       <article class="project" id="policysummarizer">
@@ -1483,6 +1523,7 @@
             <a href="https://arxiv.org/abs/2510.20692v3">Paper</a>
             <a href="https://policysummarizer.xyz/">Tool</a>
           </div>
+          <button class="details-toggle" type="button" aria-expanded="false" aria-controls="policysummarizer-details" hidden>Method and supporting results</button>
         </div>
         <figure class="project-figure">
           <div class="figure-panel">
@@ -1500,8 +1541,7 @@
           </div>
           <figcaption>The plots compare characterization size and processing cost across cloud providers.</figcaption>
         </figure>
-        <details class="project-details">
-          <summary>Method and supporting results</summary>
+        <div class="project-details" id="policysummarizer-details">
           <p>Converts policy permissions to automata-derived regular expressions, then uses an LLM to simplify the resource characterization. Model counting compares the original and simplified regexes within a chosen string-length bound.</p>
           <figure class="method-figure">
             <div class="figure-panel">
@@ -1524,7 +1564,7 @@
             <li>The checks apply to resource regexes within that bound; they do not prove unrestricted equivalence or the correctness of freeform prose.</li>
             <li>The overall mean similarity is 0.926, rounded to 0.93. See the July 2026 paper revision for the evaluation.</li>
           </ul>
-        </details>
+        </div>
       </article>
     </div>
   </section>
@@ -1610,6 +1650,18 @@
   });
 
   modalClose.addEventListener('click', () => imageModal.close());
+
+  // Without JavaScript the method panels stay open and the toggles stay hidden.
+  document.querySelectorAll('.details-toggle').forEach((toggle) => {
+    const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+    panel.hidden = true;
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+    });
+  });
 
   imageModal.addEventListener('click', (event) => {
     const bounds = imageModal.getBoundingClientRect();
