@@ -36,6 +36,10 @@ The current CV is `data/bethel_hall.pdf`, the only file in `data/`. Keep its lin
 
 The homepage writes the email address as `bhall2 [at] stevens dot edu` to keep it away from address harvesters. Avoid `mailto:` links on the page.
 
+## Tab icon and link preview
+
+The tab icon is a monogram of the Ge'ez letter ቤ in `images/favicon/`. `images/share-card.png` (1200 by 630) is the image shown when the site is shared; it repeats the name, the one-line summary, and the branching line from the homepage, so regenerate it if any of those change.
+
 ## Attribution
 
 This website was originally adapted from [Jon Barron's academic website template](https://jonbarron.info/). The unrelated example project pages have been removed.
