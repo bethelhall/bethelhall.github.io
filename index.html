@@ -196,7 +196,7 @@
       text-wrap: balance;
     }
 
-    p, li, dd, figcaption {
+    p, li, dd {
       text-wrap: pretty;
     }
 
@@ -560,6 +560,17 @@
       stroke-width: 2;
     }
 
+    .section-pair:not(.lead) h2 {
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .section-pair:not(.lead) .h-icon {
+      width: 1.6rem;
+      height: 1.6rem;
+    }
+
     .section-note {
       max-width: 720px;
       margin: -0.65rem 0 1.4rem;
@@ -852,14 +863,6 @@
       }
     }
 
-    figcaption {
-      max-width: 90ch;
-      margin-top: 0.65rem;
-      color: var(--muted);
-      font-size: 0.85rem;
-      line-height: 1.55;
-    }
-
     .image-modal {
       width: min(1280px, calc(100% - 2rem));
       max-width: none;
@@ -1101,7 +1104,7 @@
   "name": "Bethel Hall",
   "alternateName": "ቤቴል ሆል",
   "url": "https://bethelhall.tech",
-  "image": "https://bethelhall.tech/images/beth.jpg",
+  "image": "https://bethelhall.tech/images/beth-portrait.jpg",
   "jobTitle": "PhD Student in Computer Science",
   "affiliation": {
     "@type": "CollegeOrUniversity",
@@ -1160,7 +1163,7 @@
     <div class="intro">
 
       <div class="profile">
-        <img src="images/beth.jpg" alt="Bethel Hall" width="220" height="220" />
+        <img src="images/beth-portrait.jpg" alt="Bethel Hall" width="660" height="660" />
       </div>
 
       <div class="intro-copy">
@@ -1351,13 +1354,11 @@
       News
     </h2>
     <ul class="update-list">
-      <li><span class="date">Dec 2026</span>Our project <em>When Can an LLM’s Financial Figures Be Trusted? Automated Verification with Certified Error Bounds</em> was awarded $100,000 in funding by <a href="https://www.stevens.edu/craft">CRAFT</a>, an NSF research center for financial technology. Yay!</li>
+      <li><span class="date">Dec 2026</span>Our project on verifying LLMs’ financial figures was awarded $100,000 in funding by <a href="https://www.stevens.edu/craft">CRAFT</a>, an NSF research center for financial technology. Yay!</li>
       <li><span class="date">Nov 2026</span><em>FormaFin: Verifiable Financial Analysis with Solver-Guided Reinforcement Learning</em> is out (<a href="https://arxiv.org/abs/2611.28881">arXiv</a>).</li>
       <li><span class="date">Jul 2026</span>Talk at AIMACS 2026 (Lisbon, Portugal): <em>Neurosymbolic Auditing of Natural-Language Software Requirements</em> (<a href="https://arxiv.org/abs/2605.13817">arXiv</a>).</li>
       <li><span class="date">Mar 2026</span>Presented <em>CloudFix</em> at SANER 2026 in Limassol, Cyprus.</li>
-      <li><span class="date">Mar 2026</span>Passed Ph.D.&nbsp;oral qualifying exam.</li>
-      <li><span class="date">Dec 2025</span>Paper accepted to <em>SANER 2026</em> (Research Track).</li>
-      <li><span class="date">May 2024</span>Passed Ph.D.&nbsp;written qualifying exam.</li>
+      <li><span class="date">Mar 2026</span>Passed Ph.D.&nbsp;qualifying exams.</li>
       <li><span class="date">Aug 2021</span>Selected as a <em>Global UGRAD Scholar</em> by the U.S. Department of State.</li>
     </ul>
   </section>
@@ -1400,7 +1401,6 @@
               </span>
             </button>
           </div>
-          <figcaption>Solver tests outperform an LLM judge as the training reward.</figcaption>
         </figure>
         <div class="project-details" id="formafin-details">
           <p>Distills teacher formulas into a small model, then refines it with reinforcement learning rewarded by Z3 tests at every stated limit.</p>
@@ -1418,12 +1418,10 @@
                 </span>
               </button>
             </div>
-            <figcaption>The solver tests each formula just inside, at, and just outside every stated limit.</figcaption>
           </figure>
           <ul>
             <li>Across three model families, accuracy ranges from 92.6% to 96.8%.</li>
             <li>Checking other LLMs’ answers against the generated formulas catches 95.6% to 99.7% of their errors.</li>
-            <li>The benchmark pairs real covenant clauses with constructed certificate figures, so it tests the computation rather than real compliance rates.</li>
           </ul>
         </div>
       </article>
@@ -1452,7 +1450,6 @@
               </span>
             </button>
           </div>
-          <figcaption>SMT-verified answers rise from 36 of 65 safety questions before repair to 64 of 65 with counterexample-guided repair.</figcaption>
         </figure>
         <div class="project-details" id="verimed-details">
           <p>Generates formal encodings of natural-language requirements, checks for disagreements, and uses counterexamples to refine the requirements and answer safety questions.</p>
@@ -1470,12 +1467,10 @@
                 </span>
               </button>
             </div>
-            <figcaption>SMT counterexamples expose disagreements between independent formalizations and guide requirement clarification.</figcaption>
           </figure>
           <ul>
             <li>Formalized all 64 requirements in the ABZ hemodialysis benchmark.</li>
             <li>Clarification brought 12 flagged requirements into agreement across the sampled encodings.</li>
-            <li>Verification is relative to the generated formal model; it does not prove complete faithfulness to human intent.</li>
           </ul>
         </div>
       </article>
@@ -1494,7 +1489,7 @@
         <figure class="project-figure">
           <div class="figure-panel">
             <button type="button" class="image-open" data-full="images/web_fig/cloudfix_repair_rates.svg" data-caption="CloudFix: results" aria-label="Enlarge CloudFix results figure" aria-haspopup="dialog">
-              <img src="images/web_fig/cloudfix_repair_rates.svg" width="1200" height="600" loading="lazy" decoding="async" alt="Complete repair rates for baseline versus CloudFix: 48.2% versus 84.0% with 10 requests; 52.8% versus 60.3% with 20; 22.3% versus 54.3% with 30; 0.0% versus 2.5% with 50. Each experiment uses 282 AWS policies.">
+              <img src="images/web_fig/cloudfix_repair_rates.svg" width="1200" height="506" loading="lazy" decoding="async" alt="Complete repair rates for baseline versus CloudFix: 48.2% versus 84.0% with 10 requests; 52.8% versus 60.3% with 20; 22.3% versus 54.3% with 30. Each experiment uses 282 AWS policies.">
               <span class="zoom-indicator" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
                   <circle cx="10.5" cy="10.5" r="4.5" />
@@ -1505,7 +1500,6 @@
               </span>
             </button>
           </div>
-          <figcaption>Complete repair rates from <a href="https://arxiv.org/html/2512.09957v2#S5.T3">Table&nbsp;III</a>.</figcaption>
         </figure>
         <div class="project-details" id="cloudfix-details">
           <p>Uses Quacky and Z3 to identify candidate faulty policy statements, asks an LLM for targeted edits, and checks each repaired policy against the request specifications.</p>
@@ -1523,12 +1517,8 @@
                 </span>
               </button>
             </div>
-            <figcaption>Fault localization narrows the edit scope before the LLM proposes a repair.</figcaption>
           </figure>
-          <ul>
-            <li>With 30 request specifications, full repair was 54.3% versus 22.3% for the baseline, more than twice the baseline rate.</li>
-            <li>Full repair means satisfying every supplied request specification, not every possible request.</li>
-          </ul>
+          <p>With 30 request specifications, full repair was 54.3% versus 22.3% for the baseline.</p>
         </div>
       </article>
 
@@ -1557,7 +1547,6 @@
               </span>
             </button>
           </div>
-          <figcaption>The plots compare characterization size and processing cost across cloud providers.</figcaption>
         </figure>
         <div class="project-details" id="policysummarizer-details">
           <p>Converts policy permissions to automata-derived regular expressions, then uses an LLM to simplify the resource characterization. Model counting compares the original and simplified regexes within a chosen string-length bound.</p>
@@ -1575,13 +1564,7 @@
                 </span>
               </button>
             </div>
-            <figcaption>The workflow checks resource regex characterizations.</figcaption>
           </figure>
-          <ul>
-            <li>A configured similarity threshold determines whether to accept the simplified regex or fall back to the automata-derived characterization.</li>
-            <li>The checks apply to resource regexes within that bound; they do not prove unrestricted equivalence or the correctness of freeform prose.</li>
-            <li>The overall mean similarity is 0.926, rounded to 0.93. See the July 2026 paper revision for the evaluation.</li>
-          </ul>
         </div>
       </article>
     </div>
@@ -1626,7 +1609,7 @@
 
 <footer id="contact">
   <div>bhall2 [at] stevens dot edu</div>
-  <div class="last-updated">Updated <time datetime="2026-12-01">December 2026</time></div>
+  <div class="last-updated">Updated <time datetime="2026-12-02">December 2026</time></div>
 </footer>
 
 <dialog class="image-modal" id="image-modal" aria-label="Expanded project figure" aria-describedby="modal-caption">
