@@ -1,0 +1,358 @@
+\documentclass[11pt,letterpaper]{article}
+
+% ---------------------------------------------------------
+% PAGE
+% ---------------------------------------------------------
+\usepackage[
+  letterpaper,
+  left=0.68in,
+  right=0.68in,
+  top=0.52in,
+  bottom=0.52in
+]{geometry}
+
+% ---------------------------------------------------------
+% FONTS
+% ---------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesanspro}
+\renewcommand{\familydefault}{\rmdefault}
+
+% ---------------------------------------------------------
+% PACKAGES
+% ---------------------------------------------------------
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\hypersetup{
+  pdftitle={Bethel Hall - Resume},
+  pdfauthor={Bethel Hall}
+}
+
+% ---------------------------------------------------------
+% GLOBAL FORMATTING
+% ---------------------------------------------------------
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\raggedright
+\raggedbottom
+\urlstyle{same}
+\emergencystretch=2em
+
+\AtBeginDocument{%
+  \fontsize{11pt}{12.9pt}\selectfont
+}
+
+% ---------------------------------------------------------
+% SECTION FORMATTING
+% ---------------------------------------------------------
+\titleformat{\section}
+  {\large\sffamily\bfseries}
+  {}
+  {0pt}
+  {}
+  [\vspace{-2pt}\rule{\textwidth}{0.45pt}]
+
+\titlespacing*{\section}
+  {0pt}
+  {7pt}
+  {4pt}
+
+% ---------------------------------------------------------
+% LIST FORMATTING
+% ---------------------------------------------------------
+\setlist[itemize]{
+  leftmargin=1.15em,
+  itemsep=2pt,
+  topsep=2pt,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+% ---------------------------------------------------------
+% MACROS
+% ---------------------------------------------------------
+\newcommand{\entry}[4]{%
+  \textbf{#1} \hfill #2\\
+  #3 \hfill #4\\[-1pt]
+}
+
+% #1 = project title, #2 = right-aligned links
+\newcommand{\project}[2]{%
+  \needspace{3\baselineskip}%
+  \textbf{#1} \hfill #2\\[-1pt]
+}
+
+\newcommand{\sep}{%
+  \hspace{0.45em}\textbar\hspace{0.45em}%
+}
+
+\begin{document}
+
+% ---------------------------------------------------------
+% HEADER
+% ---------------------------------------------------------
+\begin{center}
+
+  {\LARGE\sffamily\bfseries Bethel Hall}\\[4pt]
+
+  Hoboken, NJ
+  \sep
+  +1 908-880-4895
+  \sep
+  \href{mailto:bhall2@stevens.edu}{bhall2@stevens.edu}\\[1pt]
+
+  \href{https://bethelhall.tech/}{bethelhall.tech}
+  \sep
+  \href{https://www.linkedin.com/in/bethelhall}{linkedin.com/in/bethelhall}
+
+\end{center}
+
+\vspace{-3pt}
+
+% ---------------------------------------------------------
+% RESEARCH INTERESTS
+% ---------------------------------------------------------
+\section{RESEARCH INTERESTS}
+Automated reasoning for cloud access control and LLM reliability, including
+SMT-based policy analysis, autoformalization, and neurosymbolic verification.
+
+% ---------------------------------------------------------
+% EDUCATION
+% ---------------------------------------------------------
+\section{EDUCATION}
+
+\entry
+{Stevens Institute of Technology}
+{Sep. 2022--May 2028 (expected)}
+{Ph.D. in Computer Science}
+{Hoboken, NJ}
+\begin{itemize}
+  \item Advisor: Prof. William Eiers. GPA: 3.92 / 4.00.
+\end{itemize}
+
+\vspace{2pt}
+
+\entry
+{Addis Ababa University}
+{June 2022}
+{B.Sc. in Software Engineering}
+{Addis Ababa, Ethiopia}
+
+% ---------------------------------------------------------
+% TECHNICAL SKILLS
+% ---------------------------------------------------------
+\section{TECHNICAL SKILLS}
+
+\textbf{Automated Reasoning:}
+Z3, SMT-LIB, SMT encoding and equivalence checking, counterexample-guided
+repair, model counting (ABC), Quacky, autoformalization, Lean.\\[2pt]
+
+\textbf{Cloud Access Control:}
+AWS IAM, Azure RBAC, GCP IAM, policy analysis, fault localization.\\[2pt]
+
+\textbf{LLMs \& ML:}
+PyTorch, Hugging Face Transformers, vLLM, fine-tuning (SFT, GRPO, DPO),
+knowledge distillation, RAG.\\[2pt]
+
+% TODO: add the systems/functional language(s) you have actually used
+% (C++, OCaml, Haskell, Rust, ...) to the front of this list.
+\textbf{Programming:}
+Python, Java, SQL, R.
+
+% ---------------------------------------------------------
+% RESEARCH EXPERIENCE
+% ---------------------------------------------------------
+\section{RESEARCH EXPERIENCE}
+
+\entry
+{Stevens Institute of Technology}
+{Sep. 2022--Present}
+{Graduate Research Assistant, Department of Computer Science}
+{Hoboken, NJ}
+
+\vspace{3pt}
+
+\project{CloudFix: Automated Repair of AWS IAM Policies (SANER 2026)}
+{\href{https://arxiv.org/abs/2512.09957}{Paper}
+ \sep \href{https://github.com/bethelhall/fixmypolicy}{Code}}
+\begin{itemize}
+  \item Built a repair framework for misconfigured AWS IAM policies that
+  encodes IAM semantics as SMT constraints and localizes faulty statements
+  with Quacky and Z3.
+
+  \item Confined LLM edits to the faulty statements and re-verified every
+  repair against allow/deny request specifications.
+
+  \item Fully repaired 84\% of real-world policies versus 48\% for an
+  LLM-only baseline, and stayed ahead as request specifications grew.
+\end{itemize}
+
+\project{PolicySummarizer: Verified Summaries of Cloud Access Policies (ISSRE 2026)}
+{\href{https://arxiv.org/abs/2510.20692}{Paper}
+ \sep \href{https://policysummarizer.xyz/}{Tool}}
+\begin{itemize}
+  \item Co-developed a tool that converts AWS, Azure, and GCP access policies
+  into automata-derived regular expressions and simplifies them with an LLM.
+
+  \item Used model counting (ABC) to reject summaries that diverge from the
+  policy's formal request language.
+
+  \item Raised accuracy on the hardest policy-change review task from 39\%
+  to 93\% in a user study.
+\end{itemize}
+
+\project{VeriMed: Neurosymbolic Auditing of Software Requirements (AIMACS 2026)}
+{\href{https://arxiv.org/abs/2605.13817}{Paper}}
+\begin{itemize}
+  \item Resolved ambiguity in natural-language requirements by sampling
+  independent LLM formalizations and checking them for SMT equivalence.
+
+  \item Raised SMT-verified answer accuracy on a hemodialysis safety
+  benchmark from 55\% to 98.5\% with a counterexample-guided repair loop.
+\end{itemize}
+
+\project{VeriFin: Verification of LLM-Generated Financial Claims}
+{\href{https://arxiv.org/abs/2608.10213}{Paper}}
+\begin{itemize}
+  \item Built a verifier for LLM answers over SEC filings that grounds each
+  claim in filed XBRL facts and checks the arithmetic with Z3.
+
+  \item Designed it to derive each formula independently of the answer and
+  to abstain when facts cannot be established.
+
+  \item Produced zero false accepts across six answer models and three
+  datasets, while accepting more correct answers than an LLM judge.
+
+  \item Created XBRLFiling, a 600-question benchmark over SEC 10-K filings.
+\end{itemize}
+
+\project{FormaFin: Solver-Guided RL for Verifiable Financial Analysis}
+{\href{https://arxiv.org/abs/2611.28881}{Paper}
+ \sep \href{https://github.com/verifiedfinance/loan-agent}{Code}
+ \sep \href{https://huggingface.co/bethelhall/formafin}{Model}}
+\begin{itemize}
+  \item Fine-tuned a 7B open model to write loan covenants as SMT formulas.
+
+  \item Used RL with a label-free reward in which Z3 tests each formula at
+  the covenant's stated limits.
+
+  \item Reached 95\% accuracy, ahead of an LLM-judge reward and of open LLMs
+  up to 10$\times$ larger.
+\end{itemize}
+
+\vspace{2pt}
+\needspace{4\baselineskip}
+
+\entry
+{University of Michigan}
+{2021}
+{Undergraduate Research Assistant (Advisor: Prof. Jean-Baptiste Jeannin)}
+{Ann Arbor, MI}
+\begin{itemize}
+  \item Trained a neural network in a simulated aviation environment using
+  a safety-augmented loss that encodes formal safety constraints.
+\end{itemize}
+
+% ---------------------------------------------------------
+% PUBLICATIONS
+% ---------------------------------------------------------
+\section{PUBLICATIONS}
+
+\textbf{Conference and workshop papers}
+\begin{enumerate}[
+  leftmargin=1.35em,
+  itemsep=2pt,
+  topsep=2pt,
+  label=\arabic*.
+]
+  \item \textbf{Bethel Hall}, Owen Ungaro, and William Eiers.
+  \href{https://arxiv.org/abs/2512.09957}
+  {``CloudFix: Automated Policy Repair for Cloud Access Control Policies
+  Using Large Language Models.''}
+  SANER (Research Track), 2026.
+
+  \item Adarsh Vatsa, \textbf{Bethel Hall}, and William Eiers.
+  \href{https://arxiv.org/abs/2510.20692}
+  {``Neurosymbolic Characterization for Reliable Access Control Policy
+  Analysis.''}
+  ISSRE, 2026.
+
+  \item \textbf{Bethel Hall} and William Eiers.
+  \href{https://arxiv.org/abs/2605.13817}
+  {``Neurosymbolic Auditing of Natural-Language Software Requirements.''}
+  AIMACS Workshop, affiliated with CAV 2026.
+\end{enumerate}
+
+\vspace{3pt}
+\textbf{Preprints (under review)}
+\begin{enumerate}[
+  leftmargin=1.35em,
+  itemsep=2pt,
+  topsep=2pt,
+  label=\arabic*.,
+  resume
+]
+  \item \textbf{Bethel Hall} and William Eiers.
+  \href{https://arxiv.org/abs/2611.28881}
+  {``FormaFin: Verifiable Financial Analysis with Solver-Guided
+  Reinforcement Learning.''}
+  arXiv, 2026.
+
+  \item \textbf{Bethel Hall}, Sachi Shome, and William Eiers.
+  \href{https://arxiv.org/abs/2608.10213}
+  {``VeriFin: A Neurosymbolic Framework for Verifying LLM-Generated
+  Financial Claims.''}
+  arXiv, 2026.
+\end{enumerate}
+
+% ---------------------------------------------------------
+% HONORS
+% ---------------------------------------------------------
+\section{HONORS \& FUNDING}
+
+\begin{itemize}
+  \item Student lead on a \$100,000 award from CRAFT, an NSF fintech
+  research center, for verifying LLM-generated financial figures, 2026.
+  \item Global UGRAD Scholar, U.S. Department of State, 2021.
+  \item Palantir Global Impact Scholar, 2020.
+\end{itemize}
+
+% ---------------------------------------------------------
+% TALKS
+% ---------------------------------------------------------
+\section{TALKS}
+
+\textbf{Neurosymbolic Auditing of Natural-Language Software Requirements}
+\hfill July 2026\\
+AIMACS Workshop, CAV 2026
+\hfill Lisbon, Portugal\\[3pt]
+
+\textbf{CloudFix: Automated Policy Repair for Cloud Access Control Policies}
+\hfill March 2026\\
+SANER 2026 (Research Track)
+\hfill Limassol, Cyprus
+
+% ---------------------------------------------------------
+% TEACHING & SERVICE
+% ---------------------------------------------------------
+\section{TEACHING \& SERVICE}
+
+\begin{itemize}
+  \item Teaching Assistant, CS 559: Machine Learning: Fundamentals and
+  Applications \hfill Fall 2025
+  \item Teaching Assistant, CS 501: Introduction to Java Programming
+  \hfill Spring 2025
+  \item Reviewer: NeurIPS 2026, ICAIF 2026, AIFT 2026
+\end{itemize}
+
+\end{document}
