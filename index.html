@@ -658,6 +658,10 @@
       max-width: 720px;
       margin: 0.5rem 0 0;
       color: var(--muted);
+    }
+
+    .project-body > p {
+      color: var(--text);
       font-size: 1rem;
       line-height: 1.6;
     }
@@ -673,18 +677,6 @@
     .project-links a {
       font-weight: 500;
       text-decoration-color: var(--highlight-border);
-    }
-
-    .project .project-result {
-      max-width: none;
-      margin-top: 0.6rem;
-      color: var(--text);
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-
-    .project-result strong {
-      font-weight: 600;
     }
 
     .details-toggle {
@@ -1359,7 +1351,6 @@
         <div class="project-body">
           <h3>FormaFin</h3>
           <p>Trains small open models to turn loan covenants into formulas an SMT solver can check.</p>
-          <p class="project-result"><strong>94.8% accuracy on CovenantBench</strong> with a 7B&nbsp;model, above LLMs up to ten times larger.</p>
           <div class="project-links">
             <a href="https://arxiv.org/abs/2611.28881">Paper</a>
             <a href="https://github.com/verifiedfinance/loan-agent">Code</a>
@@ -1384,6 +1375,7 @@
         </figure>
         <div class="project-details" id="formafin-details">
           <p>Distills teacher formulas into a small model, then refines it with reinforcement learning rewarded by Z3 tests at every stated limit.</p>
+          <p>94.8% accuracy on CovenantBench with a 7B&nbsp;model, above LLMs up to ten times larger.</p>
           <figure class="method-figure">
             <div class="figure-panel">
               <button type="button" class="image-open" data-full="images/web_fig/method_formafin.png" data-caption="FormaFin: method" aria-label="Enlarge FormaFin method figure" aria-haspopup="dialog">
@@ -1409,8 +1401,7 @@
       <article class="project" id="verimed">
         <div class="project-body">
           <h3>VeriMed</h3>
-          <p>Audits software requirements using independent LLM formalizations and SMT counterexamples to identify ambiguity and guide clarification.</p>
-          <p class="project-result"><strong>55.4% to 98.5% verified QA accuracy</strong> with SMT feedback across 65 hemodialysis safety questions.</p>
+          <p>Uses SMT counterexamples to find ambiguity in natural-language software requirements and guide their clarification.</p>
           <div class="project-links">
             <a href="https://arxiv.org/abs/2605.13817">Paper</a>
           </div>
@@ -1433,6 +1424,7 @@
         </figure>
         <div class="project-details" id="verimed-details">
           <p>Generates formal encodings of natural-language requirements, checks for disagreements, and uses counterexamples to refine the requirements and answer safety questions.</p>
+          <p>55.4% to 98.5% verified QA accuracy with SMT feedback across 65 hemodialysis safety questions.</p>
           <figure class="method-figure">
             <div class="figure-panel">
               <button type="button" class="image-open" data-full="images/web_fig/method_verimed.png" data-caption="VeriMed: method" aria-label="Enlarge VeriMed method figure" aria-haspopup="dialog">
@@ -1458,8 +1450,7 @@
       <article class="project" id="cloudfix">
         <div class="project-body">
           <h3>CloudFix</h3>
-          <p>Repairs AWS access-control policies by combining SMT fault localization, targeted LLM edits, and checks against supplied request specifications.</p>
-          <p class="project-result"><strong>84.0% full repair versus 48.2% for the baseline</strong> across 282 AWS policies with 10 request specifications per policy.</p>
+          <p>Repairs misconfigured AWS access policies with SMT fault localization and targeted LLM&nbsp;edits.</p>
           <div class="project-links">
             <a href="https://arxiv.org/abs/2512.09957">Paper</a>
             <a href="https://github.com/bethelhall/fixmypolicy">Code</a>
@@ -1483,6 +1474,7 @@
         </figure>
         <div class="project-details" id="cloudfix-details">
           <p>Uses Quacky and Z3 to identify candidate faulty policy statements, asks an LLM for targeted edits, and checks each repaired policy against the request specifications.</p>
+          <p>84.0% full repair versus 48.2% for the baseline across 282 AWS policies with 10 request specifications per policy.</p>
           <figure class="method-figure">
             <div class="figure-panel">
               <button type="button" class="image-open" data-full="images/web_fig/method_cloudfix.jpg" data-caption="CloudFix: method" aria-label="Enlarge CloudFix method figure" aria-haspopup="dialog">
@@ -1505,8 +1497,7 @@
       <article class="project" id="policysummarizer">
         <div class="project-body">
           <h3>PolicySummarizer</h3>
-          <p>Builds compact descriptions of cloud-policy permissions using automata, LLM-assisted regex simplification, and model-counting checks.</p>
-          <p class="project-result"><strong>0.93 mean Jaccard similarity</strong> for resource characterizations across 746 AWS, Azure, and Google Cloud policies.</p>
+          <p>Writes compact descriptions of what cloud access policies permit, checked by model counting.</p>
           <div class="project-links">
             <a href="https://arxiv.org/abs/2510.20692v3">Paper</a>
             <a href="https://policysummarizer.xyz/">Tool</a>
@@ -1530,6 +1521,7 @@
         </figure>
         <div class="project-details" id="policysummarizer-details">
           <p>Converts policy permissions to automata-derived regular expressions, then uses an LLM to simplify the resource characterization. Model counting compares the original and simplified regexes within a chosen string-length bound.</p>
+          <p>0.93 mean Jaccard similarity for resource characterizations across 746 AWS, Azure, and Google Cloud policies.</p>
           <figure class="method-figure">
             <div class="figure-panel">
               <button type="button" class="image-open" data-full="images/web_fig/method_pol.png" data-caption="PolicySummarizer: method" aria-label="Enlarge PolicySummarizer method figure" aria-haspopup="dialog">
