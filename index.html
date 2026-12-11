@@ -24,7 +24,7 @@
   <meta name="twitter:image" content="https://bethelhall.tech/images/share-card.png" />
   <meta name="twitter:image:alt" content="Bethel Hall: I build neurosymbolic systems that make LLM outputs more reliable and verifiable." />
 
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#fbfaf6" />
 
   <script>
     (() => {
@@ -35,7 +35,7 @@
       const applyTheme = () => {
         const dark = preference ? preference === 'dark' : systemTheme.matches;
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        document.querySelector('meta[name="theme-color"]').content = dark ? '#111820' : '#ffffff';
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#111820' : '#fbfaf6';
         const toggle = document.getElementById('theme-toggle');
         if (toggle) toggle.setAttribute('aria-pressed', String(dark));
       };
@@ -64,7 +64,7 @@
     
     :root {
       color-scheme: light;
-      --bg: #ffffff;
+      --bg: #fbfaf6;
       --text: #16191d;
       --muted: #4f555d;
       --border: #e2ded3;
